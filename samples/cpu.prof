@@ -1,0 +1,12 @@
+Type: cpu
+Time: Nov 28, 2026 at 4:20am (UTC)
+Duration: 30.10s, Total samples = 12.40s (41.20%)
+Showing nodes accounting for 11.20s, 90.32% of 12.40s total
+      flat  flat%   sum%        cum   cum%
+     3.80s 30.65% 30.65%      4.90s 39.52%  encoding/json.(*decodeState).object
+     2.10s 16.94% 47.58%      2.40s 19.35%  runtime.mallocgc
+     1.60s 12.90% 60.48%      2.20s 17.74%  sync.(*Mutex).Lock
+     1.10s  8.87% 69.35%      1.50s 12.10%  reflect.Value.Interface
+     0.95s  7.66% 77.02%      3.10s 25.00%  github.com/example/api/handler.ParseOrder
+     0.85s  6.85% 83.87%      0.85s  6.85%  runtime.gcBgMarkWorker
+     0.80s  6.45% 90.32%      1.20s  9.68%  github.com/example/api/store.FetchBatch

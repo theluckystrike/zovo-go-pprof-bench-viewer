@@ -1,0 +1,10 @@
+goos: linux
+goarch: amd64
+pkg: github.com/example/api/codec
+cpu: Intel(R) Xeon(R) Platinum 8375C CPU @ 2.90GHz
+BenchmarkDecodeJSON-8           1200    1142000 ns/op    131072 B/op    184 allocs/op
+BenchmarkEncodeProto-8         45000      26400 ns/op      4096 B/op     12 allocs/op
+BenchmarkCompressGzip-8         8500     142500 ns/op     81920 B/op     34 allocs/op
+BenchmarkHashSHA256-8         600000       1840 ns/op         0 B/op      0 allocs/op
+PASS
+ok      github.com/example/api/codec    6.412s

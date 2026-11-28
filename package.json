@@ -1,0 +1,289 @@
+{
+  "name": "zovo-go-pprof-bench-viewer",
+  "displayName": "Go pprof & Benchmark Viewer",
+  "description": "Inspect Go pprof profiles (.pprof, .prof, cpu.out, mem.out) and go test -bench logs (.bench) offline in VS Code: hot functions, flat/cum time, heap allocations, ns/op, allocs/op and contention.",
+  "version": "0.1.0",
+  "publisher": "zovo",
+  "license": "MIT",
+  "icon": "icon.png",
+  "galleryBanner": {
+    "color": "#0F172A",
+    "theme": "dark"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theluckystrike/zovo-go-pprof-bench-viewer"
+  },
+  "bugs": {
+    "url": "https://github.com/theluckystrike/zovo-go-pprof-bench-viewer/issues"
+  },
+  "homepage": "https://github.com/theluckystrike/zovo-go-pprof-bench-viewer#readme",
+  "engines": {
+    "vscode": "^1.75.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "go",
+    "golang",
+    "pprof",
+    "benchmark",
+    "profiler",
+    "cpu",
+    "heap",
+    "goroutine",
+    "performance",
+    "offline"
+  ],
+  "main": "./src/extension.js",
+  "activationEvents": [
+    "onUri",
+    "onCustomEditor:zovo-gopprofbench.viewer"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": true
+  },
+  "contributes": {
+    "customEditors": [
+      {
+        "viewType": "zovo-gopprofbench.viewer",
+        "displayName": "Go pprof & Benchmark Viewer",
+        "selector": [
+          { "filenamePattern": "*.pprof" },
+          { "filenamePattern": "*.prof" },
+          { "filenamePattern": "*.bench" },
+          { "filenamePattern": "bench*.txt" },
+          { "filenamePattern": "cpu.out" },
+          { "filenamePattern": "mem.out" }
+        ],
+        "priority": "default"
+      }
+    ],
+    "commands": [
+      {
+        "command": "zovoGoPprofBench.openWith",
+        "title": "Open in Go pprof & Benchmark Viewer",
+        "category": "Go pprof & Benchmark Viewer",
+        "icon": "$(pulse)"
+      },
+      {
+        "command": "zovoGoPprofBench.openSample",
+        "title": "Open the Sample Go Profile",
+        "category": "Go pprof & Benchmark Viewer"
+      },
+      {
+        "command": "zovoGoPprofBench.openWalkthrough",
+        "title": "Get Started",
+        "category": "Go pprof & Benchmark Viewer"
+      },
+      {
+        "command": "zovoGoPprofBench.moreViewers",
+        "title": "More free tools by Zovo",
+        "category": "Go pprof & Benchmark Viewer"
+      },
+      {
+        "command": "zovoGoPprofBench.supportDeveloper",
+        "title": "Support the developer",
+        "category": "Go pprof & Benchmark Viewer"
+      },
+      {
+        "command": "zovoGoPprofBench.auditGoPprofBench",
+        "title": "Audit Go pprof or benchmark (Pro, 1 free try)",
+        "category": "Go pprof & Benchmark Viewer"
+      },
+      {
+        "command": "zovoGoPprofBench.diffGoPprofBench",
+        "title": "Compare two Go profiles (Pro, 1 free try)",
+        "category": "Go pprof & Benchmark Viewer"
+      },
+      {
+        "command": "zovoGoPprofBench.exportGoPprofBenchInventory",
+        "title": "Export Go profile report (Pro, 1 free try)",
+        "category": "Go pprof & Benchmark Viewer"
+      },
+      {
+        "command": "zovoGoPprofBench.zovoPro.auditGoPprofBench",
+        "title": "Zovo Pro: Audit Go pprof or benchmark"
+      },
+      {
+        "command": "zovoGoPprofBench.zovoPro.diffGoPprofBench",
+        "title": "Zovo Pro: Compare two Go profiles"
+      },
+      {
+        "command": "zovoGoPprofBench.zovoPro.exportGoPprofBenchInventory",
+        "title": "Zovo Pro: Export Go profile report"
+      },
+      {
+        "command": "zovoGoPprofBench.zovoTitle.auditGoPprofBench",
+        "title": "Zovo Pro: Audit Go pprof or benchmark"
+      },
+      {
+        "command": "zovoGoPprofBench.zovoTitle.diffGoPprofBench",
+        "title": "Zovo Pro: Compare two Go profiles"
+      },
+      {
+        "command": "zovoGoPprofBench.zovoTitle.exportGoPprofBenchInventory",
+        "title": "Zovo Pro: Export Go profile report"
+      },
+      {
+        "command": "zovoGoPprofBench.getPro",
+        "title": "Get Zovo Pro (USD 19 once, all Zovo extensions)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoGoPprofBench.payWithPayPal",
+        "title": "Pay for Zovo Pro with PayPal (USD 19, team of 5 USD 59)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoGoPprofBench.unlockWithSponsors",
+        "title": "I already paid: activate with GitHub Sponsors",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoGoPprofBench.enterLicenseKey",
+        "title": "Enter Zovo Pro license key",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoGoPprofBench.removeLicense",
+        "title": "Remove Zovo Pro from this editor",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoGoPprofBench.payByCard",
+        "title": "Pay for Zovo Pro by card (USD 19)",
+        "category": "Zovo Pro"
+      },
+      {
+        "command": "zovoGoPprofBench.enterKey",
+        "title": "Enter a key",
+        "category": "Zovo Pro"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "zovoGoPprofBench.zovoTitle.auditGoPprofBench",
+          "when": "activeCustomEditorId == 'zovo-gopprofbench.viewer' && config.zovoGoPprofBench.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoGoPprofBench.zovoTitle.diffGoPprofBench",
+          "when": "activeCustomEditorId == 'zovo-gopprofbench.viewer' && config.zovoGoPprofBench.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoGoPprofBench.zovoTitle.exportGoPprofBenchInventory",
+          "when": "activeCustomEditorId == 'zovo-gopprofbench.viewer' && config.zovoGoPprofBench.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "zovoGoPprofBench.openWith",
+          "when": "resourceFilename =~ /^(.*\\.(pprof|prof|bench)|bench.*\\.txt|(cpu|mem)\\.out)$/i && !explorerResourceIsFolder",
+          "group": "navigation@9"
+        },
+        {
+          "command": "zovoGoPprofBench.zovoPro.auditGoPprofBench",
+          "when": "resourceFilename =~ /^(.*\\.(pprof|prof|bench)|bench.*\\.txt|(cpu|mem)\\.out)$/i && !explorerResourceIsFolder && config.zovoGoPprofBench.showProTools",
+          "group": "zovoPro@1"
+        },
+        {
+          "command": "zovoGoPprofBench.zovoPro.diffGoPprofBench",
+          "when": "resourceFilename =~ /^(.*\\.(pprof|prof|bench)|bench.*\\.txt|(cpu|mem)\\.out)$/i && !explorerResourceIsFolder && config.zovoGoPprofBench.showProTools",
+          "group": "zovoPro@2"
+        },
+        {
+          "command": "zovoGoPprofBench.zovoPro.exportGoPprofBenchInventory",
+          "when": "resourceFilename =~ /^(.*\\.(pprof|prof|bench)|bench.*\\.txt|(cpu|mem)\\.out)$/i && !explorerResourceIsFolder && config.zovoGoPprofBench.showProTools",
+          "group": "zovoPro@3"
+        }
+      ],
+      "commandPalette": [
+        { "command": "zovoGoPprofBench.auditGoPprofBench", "when": "config.zovoGoPprofBench.showProTools" },
+        { "command": "zovoGoPprofBench.diffGoPprofBench", "when": "config.zovoGoPprofBench.showProTools" },
+        { "command": "zovoGoPprofBench.exportGoPprofBenchInventory", "when": "config.zovoGoPprofBench.showProTools" },
+        { "command": "zovoGoPprofBench.zovoPro.auditGoPprofBench", "when": "false" },
+        { "command": "zovoGoPprofBench.zovoPro.diffGoPprofBench", "when": "false" },
+        { "command": "zovoGoPprofBench.zovoPro.exportGoPprofBenchInventory", "when": "false" },
+        { "command": "zovoGoPprofBench.zovoTitle.auditGoPprofBench", "when": "false" },
+        { "command": "zovoGoPprofBench.zovoTitle.diffGoPprofBench", "when": "false" },
+        { "command": "zovoGoPprofBench.zovoTitle.exportGoPprofBenchInventory", "when": "false" }
+      ]
+    },
+    "configuration": {
+      "title": "Go pprof & Benchmark Viewer",
+      "properties": {
+        "zovoGoPprofBench.maxFileMB": {
+          "type": "number",
+          "default": 32,
+          "minimum": 1,
+          "maximum": 256,
+          "description": "Go pprof and benchmark files up to this size open in Go pprof & Benchmark Viewer."
+        },
+        "zovoGoPprofBench.pageSize": {
+          "type": "number",
+          "default": 100,
+          "minimum": 20,
+          "maximum": 500,
+          "description": "Parsed Go pprof functions, benchmark runs and findings shown on one page."
+        },
+        "zovoGoPprofBench.showProTools": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the Zovo Pro tools (Go profile audit, profile diff and report export) in the Command Palette, the Explorer menu, the editor title menu and the viewer toolbar. Everything free stays visible."
+        },
+        "zovoGoPprofBench.askForRating": {
+          "type": "boolean",
+          "default": true,
+          "description": "Ask once for a store rating after 3 Go pprof or benchmark files open without an error across 2 days. Choosing No thanks never asks again. Nothing is sent anywhere."
+        },
+        "zovoGoPprofBench.showSupportLinks": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the small Rate, More free tools and Zovo Pro links at the bottom of the viewer. Nothing is sent anywhere."
+        },
+        "zovo.gopprofbench.trial.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show the 7-day Zovo Pro trial button in the Pro panel."
+        }
+      }
+    },
+    "walkthroughs": [
+      {
+        "id": "zovoGoPprofBench.start",
+        "title": "Get started with Go pprof & Benchmark Viewer",
+        "description": "Inspect Go pprof profiles (.pprof, .prof, cpu.out, mem.out) and go test -bench logs offline in VS Code.",
+        "steps": [
+          {
+            "id": "open",
+            "title": "Open a Go pprof profile or benchmark log",
+            "description": "Click any .pprof, .prof, .bench, bench*.txt, cpu.out or mem.out file in the Explorer, or run Open in Go pprof & Benchmark Viewer.\n[Open the sample Go profile](command:zovoGoPprofBench.openSample)",
+            "media": {
+              "image": "images/screenshot.png",
+              "altText": "A Go pprof profile open in the viewer showing hot functions, flat and cumulative cost, GC overhead and findings."
+            },
+            "completionEvents": [
+              "onCommand:zovoGoPprofBench.openSample"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "test": "node scripts/test.js",
+    "package": "npx -y @vscode/vsce@3 package --no-dependencies"
+  },
+  "sponsor": {
+    "url": "https://github.com/sponsors/theluckystrike/sponsorships?tier_id=679878"
+  }
+}
